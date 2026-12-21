@@ -1,0 +1,60 @@
+name: New Publication Submission
+description: Reserve a permanent publication identifier or initiate internal review for a new report.
+title: "[PUB] "
+labels:
+  - publication
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to reserve a `VMR-YYYY-NNN` (or `VMR-VID-YYYY-NNN`) identifier and register a new publication in `registry/publications.json`.
+        Review [`governance/editorial-standards.md`](https://github.com/Vanderholt-Magna-Research-Organization/reports/blob/main/governance/editorial-standards.md) before submitting.
+  - type: dropdown
+    id: series
+    attributes:
+      label: Publication Series
+      options:
+        - Working Paper
+        - Technical Note
+        - Research Brief
+        - Video Report
+    validations:
+      required: true
+  - type: input
+    id: project
+    attributes:
+      label: Affiliated Project
+      placeholder: "3I, HDPM, or General"
+    validations:
+      required: true
+  - type: input
+    id: proposed_title
+    attributes:
+      label: Working Title
+      placeholder: "Concise institutional title"
+    validations:
+      required: true
+  - type: input
+    id: authors
+    attributes:
+      label: Author(s)
+      placeholder: "Comma-separated names"
+    validations:
+      required: true
+  - type: textarea
+    id: abstract
+    attributes:
+      label: Scope & Research Question
+      description: Brief summary of objective, data sources, and planned methodology.
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Companion Repository / Source ID(s)
+      placeholder: "https://github.com/Vanderholt-Magna-Research-Organization/... or VMR-YYYY-NNN"
+  - type: input
+    id: target_date
+    attributes:
+      label: Target Review / Release Date
+      placeholder: "YYYY-MM"

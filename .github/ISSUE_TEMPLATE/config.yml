@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Governance & Editorial Standards
+    url: https://github.com/Vanderholt-Magna-Research-Organization/reports/blob/main/governance/README.md
+    about: Review editorial lifecycle, reproducibility, and citation policies before opening an issue.
+  - name: Contributing Guide
+    url: https://github.com/Vanderholt-Magna-Research-Organization/reports/blob/main/CONTRIBUTING.md
+    about: Step-by-step publication submission and correction workflow.

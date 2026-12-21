@@ -1,0 +1,46 @@
+name: Erratum or Methodological Issue
+description: Report a factual, numerical, citation, reproducibility, or methodological error in a publication.
+title: "[ERRATUM] "
+labels:
+  - erratum
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Substantive errors affecting published findings are handled transparently via versioned errata or withdrawals per [`governance/editorial-standards.md`](https://github.com/Vanderholt-Magna-Research-Organization/reports/blob/main/governance/editorial-standards.md).
+  - type: input
+    id: publication_id
+    attributes:
+      label: Publication ID and Version
+      placeholder: "e.g., VMR-2026-001 (v1.0)"
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Issue Category
+      options:
+        - Typographical / Citation / Formatting
+        - Non-central Numerical or Table Discrepancy
+        - Reproducibility / Broken Artifact Link or Checksum
+        - Methodological or Data Error Affecting Core Conclusions
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description of the Issue
+      description: Specify exact section, table, figure, equation, or line number.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting Evidence or Reproduction Steps
+      description: Provide calculations, references, or commands demonstrating the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: suggested_fix
+    attributes:
+      label: Suggested Correction (Optional)

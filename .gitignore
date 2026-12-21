@@ -1,8 +1,29 @@
-﻿*.aux
-*.log
-*.out
-*.toc
+# LaTeX build artifacts
+*.aux
 *.bbl
 *.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
 *.synctex.gz
+*.toc
+
+# Raw video and large media assets (stored externally via rclone)
+*.avi
+*.mkv
+*.mov
+*.mp4
+*.webm
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local environment and temporary files
+.env
+*.tmp
+
+# Operating system metadata
 .DS_Store
+Thumbs.db
