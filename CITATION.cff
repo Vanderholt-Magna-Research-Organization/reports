@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Vanderholt Magna Research — Reports Archive"
+message: "If you cite this archive or its institutional standards, please use the metadata below. For individual publications, use the citation block included in the respective report."
+type: dataset
+authors:
+  - name: "Vanderholt Magna Research"
+repository-code: "https://github.com/Vanderholt-Magna-Research-Organization/reports"
+url: "https://github.com/Vanderholt-Magna-Research-Organization/reports"
+abstract: "Central publication archive for working papers, technical notes, research briefs, and companion records for video briefings issued by Vanderholt Magna Research, together with editorial, reproducibility, and citation governance policies."
+keywords:
+  - quantitative research
+  - working papers
+  - research reports
+  - statistical modeling
+  - empirical validation
+  - reproducibility
+date-released: "2026-12-21"

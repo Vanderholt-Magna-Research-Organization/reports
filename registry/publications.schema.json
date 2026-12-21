@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Vanderholt-Magna-Research-Organization/reports/blob/main/registry/publications.schema.json",
+  "title": "Vanderholt Magna Research Publication Registry",
+  "description": "Canonical schema for registry/publications.json.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "organization",
+    "repository",
+    "last_updated",
+    "publications"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "organization": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repository": {
+      "type": "string",
+      "format": "uri"
+    },
+    "last_updated": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "publications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "project",
+          "series",
+          "authors",
+          "version",
+          "status",
+          "review_type",
+          "verification_tier",
+          "reserved_date",
+          "published_date",
+          "repository",
+          "commit_sha",
+          "path",
+          "external_archive",
+          "sha256",
+          "supersedes",
+          "notes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^VMR-(?:VID-)?\\d{4}-\\d{3}$"
+          },
+          "title": {
+            "type": ["string", "null"]
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1
+          },
+          "series": {
+            "type": "string",
+            "enum": [
+              "Working Paper",
+              "Technical Note",
+              "Research Brief",
+              "Video Report"
+            ]
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+(?:\\.\\d+)?(?:-draft)?$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Reserved",
+              "Draft",
+              "Internal Review",
+              "Revision Required",
+              "Published",
+              "Superseded",
+              "Withdrawn"
+            ]
+          },
+          "review_type": {
+            "type": ["string", "null"],
+            "enum": [
+              null,
+              "self-audit",
+              "internal-peer-review",
+              "external-peer-review"
+            ]
+          },
+          "verification_tier": {
+            "type": ["string", "null"],
+            "enum": [
+              null,
+              "unverified",
+              "internally-reproduced",
+              "independently-replicated"
+            ]
+          },
+          "reserved_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}(?:-\\d{2})?$"
+          },
+          "published_date": {
+            "type": ["string", "null"],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "repository": {
+            "type": ["string", "null"],
+            "format": "uri"
+          },
+          "commit_sha": {
+            "type": ["string", "null"],
+            "pattern": "^[0-9a-f]{7,40}$"
+          },
+          "path": {
+            "type": ["string", "null"]
+          },
+          "external_archive": {
+            "type": ["string", "null"]
+          },
+          "sha256": {
+            "type": ["string", "null"],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "supersedes": {
+            "type": ["string", "null"],
+            "pattern": "^VMR-(?:VID-)?\\d{4}-\\d{3}$"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

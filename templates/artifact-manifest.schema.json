@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Vanderholt-Magna-Research-Organization/reports/blob/main/templates/artifact-manifest.schema.json",
+  "title": "Vanderholt Magna Research Artifact Manifest",
+  "description": "Schema for publication-level artifact-manifest.json files recording external archive SHA-256 digests.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "publication_id",
+    "version",
+    "generated_date",
+    "repository",
+    "commit_sha",
+    "external_root",
+    "artifacts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "publication_id": {
+      "type": "string",
+      "pattern": "^VMR-(?:VID-)?\\d{4}-\\d{3}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+(?:\\.\\d+)?(?:-draft)?$"
+    },
+    "generated_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "repository": {
+      "type": ["string", "null"],
+      "format": "uri"
+    },
+    "commit_sha": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{7,40}$"
+    },
+    "external_root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "role",
+          "relative_path",
+          "format",
+          "size_bytes",
+          "sha256",
+          "notes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "raw-input",
+              "processed-input",
+              "model-output",
+              "compiled-pdf",
+              "video-recording",
+              "supplemental-table",
+              "environment-lockfile"
+            ]
+          },
+          "relative_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "format": {
+            "type": "string",
+            "minLength": 1
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

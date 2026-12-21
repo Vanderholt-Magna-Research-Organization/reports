@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "publication_id": "VMR-YYYY-NNN",
+  "version": "1.0",
+  "generated_date": "YYYY-MM-DD",
+  "repository": "https://github.com/Vanderholt-Magna-Research-Organization/<repo>",
+  "commit_sha": "<40-char-git-commit-sha>",
+  "external_root": "gdrive:Vanderholt-Magna-Data/reports/working-papers/VMR-YYYY-NNN/v1.0/",
+  "artifacts": [
+    {
+      "name": "example-dataset.parquet",
+      "role": "processed-input | model-output | compiled-pdf | video-recording | supplemental-table",
+      "relative_path": "data/example-dataset.parquet",
+      "format": "parquet",
+      "size_bytes": 0,
+      "sha256": "<64-char-lowercase-hex-sha256>",
+      "notes": "Brief description of contents and generation script."
+    }
+  ]
+}
